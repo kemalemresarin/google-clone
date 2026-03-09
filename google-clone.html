@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Google</title>
+<link rel="icon" href="https://www.google.com/favicon.ico"/>
+<link href="https://fonts.googleapis.com/css2?family=Product+Sans:wght@400;700&family=Google+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue:   #1a73e8;
+    --blue-h: #1557b0;
+    --gray:   #5f6368;
+    --border: #dfe1e5;
+    --hover-bg: #f8f9fa;
+    --btn-bg: #f8f9fa;
+    --btn-border: #f8f9fa;
+    --btn-text: #3c4043;
+    --btn-hover-border: #dadce0;
+    --btn-hover-shadow: 0 1px 3px 1px rgba(60,64,67,.15);
+  }
+
+  html, body {
+    height: 100%;
+    font-family: arial, sans-serif;
+    background: #fff;
+    color: #202124;
+  }
+
+  /* ── TOP NAV ── */
+  #topnav {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 12px 16px 4px;
+    gap: 8px;
+    position: relative;
+    z-index: 10;
+  }
+  .topnav-link {
+    font-size: 13px;
+    color: #202124;
+    text-decoration: none;
+    padding: 6px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .topnav-link:hover { background: var(--hover-bg); }
+
+  .topnav-btn {
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 9px 23px;
+    font-size: 14px;
+    font-family: 'Google Sans', arial, sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: .25px;
+    transition: background .15s, box-shadow .15s;
+  }
+  .topnav-btn:hover { background: var(--blue-h); box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+
+  .topnav-apps {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .topnav-apps:hover { background: var(--hover-bg); }
+  .apps-grid {
+    display: grid; grid-template-columns: repeat(3,6px);
+    gap: 3px;
+  }
+  .apps-dot { width: 6px; height: 6px; background: #5f6368; border-radius: 50%; }
+
+  .avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--blue);
+    color: #fff;
+    font-size: 13px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-family: 'Google Sans', arial, sans-serif;
+  }
+
+  /* ── MAIN CONTAINER ── */
+  #main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: calc(100vh - 140px);
+    justify-content: center;
+    padding-bottom: 100px;
+    margin-top: -28px;
+  }
+
+  /* ── TABS (Google / Images) ── */
+  #mode-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 28px;
+  }
+  .mode-tab {
+    font-size: 15px;
+    font-family: 'Google Sans', arial, sans-serif;
+    padding: 10px 20px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: var(--gray);
+    border-bottom: 3px solid transparent;
+    transition: color .15s, border-color .15s;
+    letter-spacing: .25px;
+    font-weight: 500;
+  }
+  .mode-tab:hover { color: #202124; }
+  .mode-tab.active {
+    color: var(--blue);
+    border-bottom-color: var(--blue);
+  }
+
+  /* ── LOGO ── */
+  #logo {
+    margin-bottom: 28px;
+    cursor: default;
+    user-select: none;
+  }
+  .logo-svg { display: block; }
+
+  /* ── SEARCH BOX ── */
+  #search-wrap {
+    width: 100%;
+    max-width: 584px;
+    position: relative;
+  }
+
+  #search-box {
+    width: 100%;
+    height: 46px;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    padding: 0 14px 0 16px;
+    gap: 10px;
+    background: #fff;
+    transition: box-shadow .15s, border-color .15s;
+    cursor: text;
+  }
+  #search-box:hover,
+  #search-box.focused {
+    box-shadow: 0 2px 8px rgba(0,0,0,.2);
+    border-color: transparent;
+  }
+  #search-box.focused { border-radius: 24px 24px 0 0; }
+
+  .search-icon {
+    flex-shrink: 0;
+    color: var(--gray);
+    display: flex; align-items: center;
+  }
+  .search-icon svg { width: 20px; height: 20px; }
+
+  #search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    font-family: arial, sans-serif;
+    color: #202124;
+    background: transparent;
+    caret-color: var(--blue);
+    min-width: 0;
+  }
+  #search-input::placeholder { color: transparent; }
+
+  .voice-btn {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 50%;
+    display: flex; align-items: center;
+    transition: background .15s;
+  }
+  .voice-btn:hover { background: #f1f3f4; }
+
+  .img-search-btn {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 50%;
+    display: flex; align-items: center;
+    border-left: 1px solid var(--border);
+    padding-left: 10px;
+    margin-left: 4px;
+    transition: background .15s;
+  }
+  .img-search-btn:hover { background: #f1f3f4; }
+
+  /* Autocomplete dropdown */
+  #autocomplete {
+    position: absolute;
+    top: 44px;
+    left: 0; right: 0;
+    background: #fff;
+    border: 1px solid rgba(0,0,0,.1);
+    border-top: none;
+    border-radius: 0 0 24px 24px;
+    box-shadow: 0 4px 6px rgba(32,33,36,.28);
+    overflow: hidden;
+    display: none;
+    z-index: 100;
+  }
+  #autocomplete.show { display: block; }
+  .ac-divider { height: 1px; background: var(--border); margin: 0 16px; }
+  .ac-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #202124;
+    transition: background .1s;
+  }
+  .ac-item:hover, .ac-item.selected { background: #f8f9fa; }
+  .ac-icon { color: var(--gray); flex-shrink: 0; }
+  .ac-text { flex: 1; }
+  .ac-text b { font-weight: 700; }
+  .ac-arrow { color: var(--gray); font-size: 12px; transform: rotate(-45deg); display: inline-block; }
+
+  /* ── BUTTONS ── */
+  #buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .g-btn {
+    background: var(--btn-bg);
+    border: 1px solid var(--btn-border);
+    border-radius: 4px;
+    color: var(--btn-text);
+    font-size: 14px;
+    font-family: arial, sans-serif;
+    padding: 0 16px;
+    height: 36px;
+    cursor: pointer;
+    letter-spacing: .25px;
+    white-space: nowrap;
+    transition: border-color .15s, box-shadow .15s, background .15s;
+  }
+  .g-btn:hover {
+    border-color: var(--btn-hover-border);
+    box-shadow: var(--btn-hover-shadow);
+    background: var(--btn-bg);
+  }
+  .g-btn:focus { border-color: #4d90fe; outline: none; }
+
+  /* ── LANGUAGE BAR ── */
+  #lang-bar {
+    margin-top: 28px;
+    font-size: 13px;
+    color: #202124;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .lang-link {
+    color: var(--blue);
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .lang-link:hover { text-decoration: underline; }
+
+  /* ── FOOTER ── */
+  #footer {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: #f2f2f2;
+    border-top: 1px solid #e4e4e4;
+  }
+  #footer-top {
+    padding: 12px 24px;
+    font-size: 14px;
+    color: var(--gray);
+    border-bottom: 1px solid #e4e4e4;
+  }
+  #footer-bot {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 24px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .footer-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .footer-link {
+    font-size: 13px;
+    color: var(--gray);
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .footer-link:hover { text-decoration: underline; }
+
+  /* ── IMAGE SEARCH MODE ── */
+  #img-logo {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 32px;
+    font-family: 'Product Sans', arial, sans-serif;
+    font-weight: 400;
+    margin-bottom: 28px;
+  }
+  .img-logo-g { color: #4285f4; }
+  .img-logo-o1 { color: #ea4335; }
+  .img-logo-o2 { color: #fbbc05; }
+  .img-logo-g2 { color: #4285f4; }
+  .img-logo-l { color: #34a853; }
+  .img-logo-e { color: #ea4335; }
+  .img-logo-space { width: 4px; }
+  .img-logo-i { color: #4285f4; }
+  .img-logo-m { color: #ea4335; }
+  .img-logo-a { color: #fbbc05; }
+  .img-logo-g3 { color: #4285f4; }
+  .img-logo-e2 { color: #34a853; }
+  .img-logo-s { color: #ea4335; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  #main { animation: fadeIn .3s ease; }
+
+  /* Voice animation */
+  @keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50%      { transform: scale(1.15); }
+  }
+  .voice-pulse { animation: pulse .6s ease infinite; }
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<div id="topnav">
+  <span class="topnav-link">Gmail</span>
+  <span class="topnav-link">Görseller</span>
+  <div class="topnav-apps" title="Google uygulamaları">
+    <div class="apps-grid">
+      <div class="apps-dot"></div><div class="apps-dot"></div><div class="apps-dot"></div>
+      <div class="apps-dot"></div><div class="apps-dot"></div><div class="apps-dot"></div>
+      <div class="apps-dot"></div><div class="apps-dot"></div><div class="apps-dot"></div>
+    </div>
+  </div>
+  <button class="topnav-btn">Oturum Aç</button>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+
+  <!-- MODE TABS -->
+  <div id="mode-tabs">
+    <button class="mode-tab active" id="tab-search" onclick="setMode('search')">Google Arama</button>
+    <button class="mode-tab" id="tab-images" onclick="setMode('images')">Google Görseller</button>
+  </div>
+
+  <!-- LOGO -->
+  <div id="logo">
+    <!-- Search mode logo -->
+    <svg id="logo-search" class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 92" width="272" height="92">
+      <!-- G -->
+      <path fill="#4285f4" d="M115.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18C71.25 34.32 81.24 25 93.5 25s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44S80.99 39.2 80.99 47.18c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z"/>
+      <!-- O -->
+      <path fill="#ea4335" d="M163.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18c0-12.85 9.99-22.18 22.25-22.18s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44s-12.51 5.46-12.51 13.44c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z"/>
+      <!-- O2 -->
+      <path fill="#fbbc05" d="M209.75 26.34v39.82c0 16.38-9.66 23.07-21.08 23.07-10.75 0-17.22-7.19-19.66-13.07l8.48-3.53c1.51 3.61 5.21 7.87 11.17 7.87 7.31 0 11.84-4.51 11.84-13v-3.19h-.34c-2.18 2.69-6.38 5.04-11.68 5.04-11.09 0-21.25-9.66-21.25-22.09 0-12.52 10.16-22.26 21.25-22.26 5.29 0 9.49 2.35 11.68 4.96h.34v-3.61h9.25zm-8.56 20.92c0-7.81-5.21-13.52-11.84-13.52-6.72 0-12.35 5.71-12.35 13.52 0 7.73 5.63 13.36 12.35 13.36 6.63 0 11.84-5.63 11.84-13.36z"/>
+      <!-- G2 -->
+      <path fill="#4285f4" d="M225 3v65h-9.5V3h9.5z"/>
+      <!-- L -->
+      <path fill="#34a853" d="M262.02 54.48l7.56 5.04c-2.44 3.61-8.32 9.83-18.48 9.83-12.6 0-22.01-9.74-22.01-22.18 0-13.19 9.49-22.18 20.92-22.18 11.51 0 17.14 9.16 18.98 14.11l1.01 2.52-29.65 12.28c2.27 4.45 5.8 6.72 10.75 6.72 4.96 0 8.4-2.44 10.92-6.14zm-23.27-7.98l19.82-8.23c-1.09-2.77-4.37-4.7-8.23-4.7-4.95 0-11.84 4.37-11.59 12.93z"/>
+      <!-- E -->
+      <path fill="#ea4335" d="M35.29 41.41V32h34.2c.33 1.76.5 3.85.5 6.09 0 7.57-2.07 16.93-8.73 23.59-6.49 6.74-14.78 10.33-25.77 10.33C16.32 72.01.5 56.7.5 37.13.5 17.56 16.32 2.25 35.49 2.25c11.24 0 19.28 4.41 25.3 10.1L54.1 19c-4.3-4.05-10.1-7.2-18.6-7.2-15.19 0-27.06 12.2-27.06 27.33s11.87 27.33 27.06 27.33c9.86 0 15.44-3.95 19.03-7.54 2.92-2.91 4.84-7.1 5.6-12.81H35.29z"/>
+    </svg>
+
+    <!-- Images mode logo (hidden by default) -->
+    <div id="logo-images" style="display:none;" class="img-logo-text">
+      <svg xmlns="http://www.w3.org/2000/svg" width="270" height="60" viewBox="0 0 270 60">
+        <!-- Google -->
+        <text x="0" y="50" font-family="'Product Sans', arial, sans-serif" font-size="50" font-weight="400">
+          <tspan fill="#4285f4">G</tspan><tspan fill="#ea4335">o</tspan><tspan fill="#fbbc05">o</tspan><tspan fill="#4285f4">g</tspan><tspan fill="#34a853">l</tspan><tspan fill="#ea4335">e</tspan>
+          <tspan fill="#4285f4" font-size="28" dy="-8"> Görseller</tspan>
+        </text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- SEARCH WRAP -->
+  <div id="search-wrap">
+    <div id="search-box" onclick="document.getElementById('search-input').focus()">
+      <div class="search-icon">
+        <svg focusable="false" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" fill="currentColor"/></svg>
+      </div>
+      <input
+        type="text"
+        id="search-input"
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="Ara"
+        title="Ara"
+        oninput="onSearchInput()"
+        onkeydown="onSearchKey(event)"
+        onfocus="onFocus()"
+        onblur="onBlur()"
+      />
+      <button class="voice-btn" id="voice-btn" title="Sesli arama" onclick="voiceSearch()">
+        <svg focusable="false" viewBox="0 0 24 24" width="20" height="20">
+          <path fill="#4285f4" d="M12 15c1.66 0 3-1.34 3-3V6c0-1.66-1.34-3-3-3S9 4.34 9 6v6c0 1.66 1.34 3 3 3z"/>
+          <path fill="#34a853" d="M17 12c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-2.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+        </svg>
+      </button>
+      <button class="img-search-btn" title="Görsel ile ara" onclick="imageSearch()">
+        <svg focusable="false" viewBox="0 0 24 24" width="20" height="20">
+          <path fill="#4285f4" d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5z"/>
+          <path fill="#ea4335" d="M12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- AUTOCOMPLETE -->
+    <div id="autocomplete">
+      <div class="ac-divider"></div>
+      <div id="ac-list"></div>
+    </div>
+  </div>
+
+  <!-- BUTTONS -->
+  <div id="buttons">
+    <button class="g-btn" id="btn-search" onclick="doSearch()">Google'da Ara</button>
+    <button class="g-btn" id="btn-lucky" onclick="feelingLucky()">Kendimi Şanslı Hissediyorum</button>
+  </div>
+
+  <!-- LANGUAGE BAR -->
+  <div id="lang-bar">
+    Google'ı şu dilde kullan:
+    <a class="lang-link">Türkçe</a>
+    <a class="lang-link">English</a>
+    <a class="lang-link">Deutsch</a>
+    <a class="lang-link">Français</a>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div id="footer">
+  <div id="footer-top">Türkiye</div>
+  <div id="footer-bot">
+    <div class="footer-links">
+      <a class="footer-link">Reklam</a>
+      <a class="footer-link">İş</a>
+      <a class="footer-link">Nasıl çalışır?</a>
+    </div>
+    <div class="footer-links">
+      <a class="footer-link">Gizlilik</a>
+      <a class="footer-link">Şartlar</a>
+      <a class="footer-link">Ayarlar</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── MODE ────────────────────────────────────────────────────
+let currentMode = 'search'; // 'search' | 'images'
+
+function setMode(mode) {
+  currentMode = mode;
+
+  document.getElementById('tab-search').classList.toggle('active', mode === 'search');
+  document.getElementById('tab-images').classList.toggle('active', mode === 'images');
+
+  document.getElementById('logo-search').style.display = mode === 'search' ? 'block' : 'none';
+  document.getElementById('logo-images').style.display = mode === 'images' ? 'block' : 'none';
+
+  const btnSearch = document.getElementById('btn-search');
+  const btnLucky  = document.getElementById('btn-lucky');
+
+  if (mode === 'images') {
+    btnSearch.textContent = 'Görsel Ara';
+    btnLucky.textContent  = 'Şanslı Hissediyorum';
+  } else {
+    btnSearch.textContent = "Google'da Ara";
+    btnLucky.textContent  = 'Kendimi Şanslı Hissediyorum';
+  }
+
+  document.getElementById('search-input').focus();
+}
+
+// ─── SEARCH LOGIC ────────────────────────────────────────────
+function getQuery() {
+  return document.getElementById('search-input').value.trim();
+}
+
+function doSearch() {
+  const q = getQuery();
+  if (!q) { document.getElementById('search-input').focus(); return; }
+
+  if (currentMode === 'images') {
+    window.open('https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(q), '_blank');
+  } else {
+    window.open('https://www.google.com/search?q=' + encodeURIComponent(q), '_blank');
+  }
+}
+
+function feelingLucky() {
+  const q = getQuery();
+  if (!q) { document.getElementById('search-input').focus(); return; }
+
+  if (currentMode === 'images') {
+    // Lucky for images → open first Google Images result directly
+    window.open('https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(q) + '&btnI=1', '_blank');
+  } else {
+    // I'm Feeling Lucky → redirect to first search result
+    window.open('https://www.google.com/search?q=' + encodeURIComponent(q) + '&btnI=1', '_blank');
+  }
+}
+
+function voiceSearch() {
+  const btn = document.getElementById('voice-btn');
+  btn.classList.add('voice-pulse');
+  setTimeout(() => btn.classList.remove('voice-pulse'), 1200);
+
+  if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const rec = new SR();
+    rec.lang = 'tr-TR';
+    rec.start();
+    rec.onresult = (e) => {
+      document.getElementById('search-input').value = e.results[0][0].transcript;
+      onSearchInput();
+    };
+    rec.onerror = () => btn.classList.remove('voice-pulse');
+  }
+}
+
+function imageSearch() {
+  window.open('https://images.google.com/', '_blank');
+}
+
+// ─── KEYBOARD ────────────────────────────────────────────────
+let selectedAC = -1;
+
+function onSearchKey(e) {
+  const items = document.querySelectorAll('.ac-item');
+
+  if (e.key === 'Enter') {
+    if (selectedAC >= 0 && items[selectedAC]) {
+      document.getElementById('search-input').value = items[selectedAC].dataset.query;
+      hideAC();
+    }
+    doSearch();
+  } else if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    selectedAC = Math.min(selectedAC + 1, items.length - 1);
+    highlightAC(items);
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    selectedAC = Math.max(selectedAC - 1, -1);
+    highlightAC(items);
+  } else if (e.key === 'Escape') {
+    hideAC();
+  }
+}
+
+function highlightAC(items) {
+  items.forEach((el, i) => el.classList.toggle('selected', i === selectedAC));
+  if (selectedAC >= 0 && items[selectedAC]) {
+    document.getElementById('search-input').value = items[selectedAC].dataset.query;
+  }
+}
+
+// ─── AUTOCOMPLETE ────────────────────────────────────────────
+const suggestions = {
+  'g':   ['google','gmail','google maps','google translate','google docs','github'],
+  'a':   ['amazon','apple','açık arttırma','adana','almanya'],
+  'y':   ['youtube','yemek tarifi','yeni çıkan filmler','yıldız falı'],
+  'i':   ['instagram','iphone 15','istanbul hava durumu','ikinci el araba'],
+  't':   ['twitter','trt','türkiye','teknoloji haberleri','tiktok'],
+  'h':   ['hava durumu','haberleri','harita','haber'],
+  's':   ['spotify','samsung','sağlık','sinema'],
+  'f':   ['facebook','fiyat','film önerileri','futbol sonuçları'],
+  'n':   ['netflix','nba','nüfus','nasıl yapılır'],
+  'k':   ['kablo tv','kurs','kitap önerileri','kripto para'],
+  'default': ['google chrome','youtube','gmail','maps','translate']
+};
+
+function getSuggestions(q) {
+  if (!q) return [];
+  const lower = q.toLowerCase();
+  const key = lower[0];
+  const pool = suggestions[key] || suggestions['default'];
+  return pool
+    .filter(s => s.startsWith(lower) && s !== lower)
+    .slice(0, 8)
+    .concat(
+      pool.filter(s => s.includes(lower) && !s.startsWith(lower)).slice(0, 3)
+    )
+    .slice(0, 8);
+}
+
+function onSearchInput() {
+  selectedAC = -1;
+  const q = document.getElementById('search-input').value;
+  if (!q.trim()) { hideAC(); return; }
+
+  const suggs = getSuggestions(q);
+  if (suggs.length === 0) { hideAC(); return; }
+
+  const list = document.getElementById('ac-list');
+  list.innerHTML = suggs.map(s => {
+    const bold = s.replace(q.toLowerCase(), `<b>${q.toLowerCase()}</b>`);
+    return `<div class="ac-item" data-query="${s}"
+      onmousedown="selectAC('${s}')"
+      onmouseover="this.classList.add('selected')"
+      onmouseout="this.classList.remove('selected')">
+      <span class="ac-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" fill="#5f6368"/></svg>
+      </span>
+      <span class="ac-text">${bold}</span>
+      <span class="ac-arrow">↗</span>
+    </div>`;
+  }).join('');
+
+  showAC();
+}
+
+function selectAC(query) {
+  document.getElementById('search-input').value = query;
+  hideAC();
+  setTimeout(doSearch, 50);
+}
+
+let acTimeout;
+function showAC() {
+  const ac = document.getElementById('autocomplete');
+  const box = document.getElementById('search-box');
+  ac.classList.add('show');
+  box.classList.add('focused');
+  box.style.borderRadius = '24px 24px 0 0';
+}
+function hideAC() {
+  document.getElementById('autocomplete').classList.remove('show');
+  const box = document.getElementById('search-box');
+  if (!box.classList.contains('focused')) return;
+}
+
+function onFocus() {
+  document.getElementById('search-box').classList.add('focused');
+  onSearchInput();
+}
+function onBlur() {
+  setTimeout(() => {
+    document.getElementById('search-box').classList.remove('focused');
+    document.getElementById('search-box').style.borderRadius = '24px';
+    hideAC();
+  }, 200);
+}
+</script>
+</body>
+</html>
